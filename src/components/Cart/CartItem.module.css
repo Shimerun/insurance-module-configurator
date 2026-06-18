@@ -1,0 +1,88 @@
+.cartItem {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface-strong);
+  border-radius: 18px;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.cartItem.removing {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.nameBlock {
+  display: grid;
+  gap: 12px;
+}
+
+.itemTitle {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.quantityControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: var(--surface);
+}
+
+.quantityControls button {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quantityControls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.coverageControl {
+  display: grid;
+  gap: 8px;
+}
+
+.coverageControl label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.coverageControl input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.priceRow {
+  display: flex;
+  justify-content: flex-end;
+  font-weight: 700;
+}
+
+.removeButton {
+  border: none;
+  background: transparent;
+  color: var(--danger);
+  font-weight: 700;
+}

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insurance Module Configurator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      background: transparent;
+    }
+    input[type=range]:focus {
+      outline: none;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #2563eb;
+      border: 2px solid white;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+      cursor: pointer;
+      margin-top: -5px;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+    }
+    input[type=range]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #2563eb;
+      border: 2px solid white;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+      cursor: pointer;
+    }
+    input[type=range]::-moz-range-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-900 bg-slate-50 dark:bg-slate-950 dark:text-slate-100">
+  <div class="min-h-screen px-4 py-6 md:px-10">
+    <div class="mx-auto max-w-7xl">
+      <header class="rounded-[32px] border border-slate-200 bg-white/90 p-6 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">Configure coverage</p>
+            <h1 class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-50">Insurance Module Configurator</h1>
+            <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">Build custom insurance coverage bundles and calculate live pricing as you configure each module.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="copyLink" type="button" class="rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400">Copy Config Link</button>
+            <button id="themeToggle" type="button" class="rounded-full border border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
+              <span id="themeIcon">🌙</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="mt-8 grid gap-6 xl:grid-cols-[1.5fr_0.95fr]">
+        <section class="grid gap-6">
+          <div id="products" class="grid gap-6 sm:grid-cols-2"></div>
+        </section>
+
+        <aside class="sticky top-6 self-start rounded-[32px] border border-slate-200 bg-white/90 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/95">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-semibold">Cart</h2>
+              <p id="cartCount" class="mt-1 text-sm text-slate-500 dark:text-slate-400">0 items</p>
+            </div>
+            <button id="clearCart" class="rounded-full border border-slate-300 px-3 py-2 text-sm text-slate-700 transition hover:border-red-400 hover:text-red-600 dark:border-slate-700 dark:text-slate-200 dark:hover:text-red-300">Clear all</button>
+          </div>
+
+          <div id="confirmClear" class="mt-4 hidden rounded-3xl border border-red-300 bg-red-50 p-4 text-sm text-slate-800 dark:border-red-600 dark:bg-red-900/40 dark:text-red-100">
+            <p class="font-medium">Remove all items?</p>
+            <div class="mt-3 flex flex-wrap gap-3">
+              <button id="confirmClearYes" class="rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700">Yes, clear</button>
+              <button id="confirmClearNo" class="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800">Cancel</button>
+            </div>
+          </div>
+
+          <div id="cartItems" class="mt-6 space-y-4"></div>
+
+          <div class="mt-6 rounded-3xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950">
+            <div class="flex items-center justify-between text-sm uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+              <span>Total</span>
+              <strong id="cartTotal" class="text-base text-slate-900 dark:text-slate-100">$0</strong>
+            </div>
+            <button id="checkoutButton" class="mt-5 hidden w-full rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400">Proceed to Checkout</button>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const modules = [
+        { id: 'bike', name: 'Bike', min: 100, max: 3000, risk: 0.3 },
+        { id: 'jewelry', name: 'Jewelry', min: 500, max: 10000, risk: 0.05 },
+        { id: 'electronics', name: 'Electronics', min: 500, max: 6000, risk: 0.35 },
+        { id: 'sports-equipment', name: 'Sports Equipment', min: 100, max: 20000, risk: 0.3 }
+      ];
+
+      const formatCurrency = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
+      const state = { cart: {}, currentTheme: 'light', copyTimeout: null };
+
+      const productsEl = document.getElementById('products');
+      const cartCountEl = document.getElementById('cartCount');
+      const cartItemsEl = document.getElementById('cartItems');
+      const cartTotalEl = document.getElementById('cartTotal');
+      const checkoutButton = document.getElementById('checkoutButton');
+      const clearButton = document.getElementById('clearCart');
+      const confirmClear = document.getElementById('confirmClear');
+      const confirmClearYes = document.getElementById('confirmClearYes');
+      const confirmClearNo = document.getElementById('confirmClearNo');
+      const copyLinkButton = document.getElementById('copyLink');
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      const calculatePrice = (coverage, risk) => Math.round((coverage * risk) / 1);
+
+      const renderCart = () => {
+        const items = Object.values(state.cart);
+        const total = items.reduce((sum, item) => sum + item.price, 0);
+        cartCountEl.textContent = `${items.length} item${items.length === 1 ? '' : 's'}`;
+        cartTotalEl.textContent = formatCurrency(total);
+
+        if (!items.length) {
+          cartItemsEl.innerHTML = '<p class="mt-4 text-sm text-slate-500 dark:text-slate-400">Your cart is empty. Add modules to see them here.</p>';
+        } else {
+          cartItemsEl.innerHTML = items.map(item => `
+            <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition dark:border-slate-800 dark:bg-slate-950">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">${item.name}</p>
+                  <h3 class="mt-2 text-lg font-semibold text-slate-950 dark:text-slate-100">${formatCurrency(item.coverage)}</h3>
+                </div>
+                <button data-remove="${item.id}" class="rounded-full border border-slate-300 bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-600 transition hover:border-red-400 hover:text-red-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:text-red-300">Remove</button>
+              </div>
+              <div class="mt-4 flex items-center justify-between text-sm text-slate-600 dark:text-slate-300">
+                <span>Price</span>
+                <strong>${formatCurrency(item.price)}</strong>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        cartItemsEl.querySelectorAll('[data-remove]').forEach(button => {
+          button.addEventListener('click', () => {
+            const id = button.dataset.remove;
+            delete state.cart[id];
+            renderCart();
+            renderProductButtons();
+          });
+        });
+
+        checkoutButton.classList.toggle('hidden', items.length === 0);
+      };
+
+      const renderProductButtons = () => {
+        modules.forEach(module => {
+          const button = document.querySelector(`[data-add="${module.id}"]`);
+          const slider = document.querySelector(`[data-slider="${module.id}"]`);
+          if (!button || !slider) return;
+          const currentValue = Number(slider.value);
+          const cartItem = state.cart[module.id];
+          if (!cartItem) {
+            button.textContent = 'Add to Cart';
+            button.classList.remove('bg-slate-700');
+            button.classList.add('bg-blue-600');
+          } else if (cartItem.coverage === currentValue) {
+            button.textContent = 'In Cart ✓';
+            button.classList.remove('bg-blue-600');
+            button.classList.add('bg-slate-700');
+          } else {
+            button.textContent = 'Update Cart';
+            button.classList.remove('bg-slate-700');
+            button.classList.add('bg-blue-600');
+          }
+        });
+      };
+
+      const renderModules = () => {
+        productsEl.innerHTML = modules.map(module => {
+          const initial = module.min;
+          const price = calculatePrice(initial, module.risk);
+          return `
+            <article class="rounded-[32px] border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/95">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-slate-600 dark:bg-slate-800 dark:text-slate-300">${module.name.toUpperCase()}</span>
+                  <div class="mt-4 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                    <span>Risk: ${Math.round(module.risk * 100)}%</span>
+                    <div class="group relative inline-flex cursor-help items-center">
+                      <div class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-blue-700 ring-1 ring-blue-100 shadow-sm transition duration-200 hover:bg-blue-100 dark:bg-blue-500/10 dark:text-blue-200 dark:ring-blue-500/30">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="block">
+                          <circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5" opacity="0.28"/>
+                          <path d="M12 8.5C11.1716 8.5 10.5 9.17157 10.5 10C10.5 10.8284 11.1716 11.5 12 11.5C12.8284 11.5 13.5 10.8284 13.5 10C13.5 9.17157 12.8284 8.5 12 8.5Z" fill="currentColor"/>
+                          <rect x="11" y="13.25" width="2" height="4.5" rx="1" fill="currentColor"/>
+                        </svg>
+                      </div>
+                      <div class="pointer-events-none absolute left-1/2 top-full z-10 mt-2 w-[240px] -translate-x-1/2 rounded-3xl border border-slate-200 bg-slate-950/95 px-4 py-3 text-xs text-slate-100 opacity-0 shadow-lg transition duration-200 group-hover:opacity-100 dark:border-slate-700">
+                        Risk factor affects your base premium. Higher risk = higher price per $1,000 of coverage.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-8">
+                <div class="relative">
+                  <div class="absolute left-0 right-0 top-0 flex justify-center">
+                    <span id="thumbLabel-${module.id}" class="relative -mt-8 inline-flex rounded-full bg-slate-900 px-3 py-1 text-sm font-semibold text-white shadow-lg dark:bg-white dark:text-slate-950">${formatCurrency(initial)}</span>
+                  </div>
+                  <input data-slider="${module.id}" type="range" min="${module.min}" max="${module.max}" step="1" value="${initial}" class="mt-8 w-full cursor-pointer appearance-none rounded-full bg-slate-100 px-0 py-2 shadow-sm focus:outline-none dark:bg-slate-800" />
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-4 text-sm text-slate-600 dark:text-slate-400">
+                  <div>
+                    <p class="text-xs uppercase tracking-[0.18em]">Coverage</p>
+                    <p id="coverageValue-${module.id}" class="mt-2 text-lg font-semibold text-slate-950 dark:text-slate-100">${formatCurrency(initial)}</p>
+                  </div>
+                  <div>
+                    <p class="text-xs uppercase tracking-[0.18em]">Price</p>
+                    <p id="priceValue-${module.id}" class="mt-2 text-lg font-semibold text-slate-950 dark:text-slate-100">${formatCurrency(price)}</p>
+                  </div>
+                </div>
+                <button data-add="${module.id}" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400">Add to Cart</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        modules.forEach(module => {
+          const slider = document.querySelector(`[data-slider="${module.id}"]`);
+          const thumbLabel = document.getElementById(`thumbLabel-${module.id}`);
+          const coverageValue = document.getElementById(`coverageValue-${module.id}`);
+          const priceValue = document.getElementById(`priceValue-${module.id}`);
+          const button = document.querySelector(`[data-add="${module.id}"]`);
+
+          const updateThumbPosition = value => {
+            const percent = ((value - module.min) / (module.max - module.min)) * 100;
+            thumbLabel.style.left = `calc(${percent}% + (${8 - percent * 0.15}px))`;
+          };
+
+          const refresh = () => {
+            const value = Number(slider.value);
+            const price = calculatePrice(value, module.risk);
+            coverageValue.textContent = formatCurrency(value);
+            priceValue.textContent = formatCurrency(price);
+            thumbLabel.textContent = formatCurrency(value);
+            updateThumbPosition(value);
+            if (state.cart[module.id]) {
+              const sameAsCart = state.cart[module.id].coverage === value;
+              button.textContent = sameAsCart ? 'In Cart ✓' : 'Update Cart';
+              button.classList.toggle('bg-slate-700', sameAsCart);
+              button.classList.toggle('bg-blue-600', !sameAsCart);
+            }
+          };
+
+          refresh();
+          slider.addEventListener('input', refresh);
+
+          button.addEventListener('click', () => {
+            const value = Number(slider.value);
+            const price = calculatePrice(value, module.risk);
+            state.cart[module.id] = { id: module.id, name: module.name, coverage: value, price };
+            button.textContent = 'In Cart ✓';
+            button.classList.remove('bg-blue-600');
+            button.classList.add('bg-slate-700');
+            renderCart();
+          });
+        });
+      };
+
+      const initTheme = () => {
+        const storedTheme = localStorage.getItem('insurance-theme');
+        if (storedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+          themeIcon.textContent = '☀';
+          state.currentTheme = 'dark';
+        }
+      };
+      initTheme();
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        state.currentTheme = isDark ? 'dark' : 'light';
+        themeIcon.textContent = isDark ? '☀' : '🌙';
+        localStorage.setItem('insurance-theme', state.currentTheme);
+      });
+
+      clearButton.addEventListener('click', () => confirmClear.classList.toggle('hidden'));
+      confirmClearNo.addEventListener('click', () => confirmClear.classList.add('hidden'));
+      confirmClearYes.addEventListener('click', () => {
+        state.cart = {};
+        confirmClear.classList.add('hidden');
+        renderCart();
+        renderProductButtons();
+      });
+
+      copyLinkButton.addEventListener('click', () => {
+        navigator.clipboard?.writeText(window.location.href).catch(() => {});
+        clearTimeout(state.copyTimeout);
+        copyLinkButton.textContent = 'Copied!';
+        state.copyTimeout = setTimeout(() => {
+          copyLinkButton.textContent = 'Copy Config Link';
+        }, 2000);
+      });
+
+      renderModules();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>

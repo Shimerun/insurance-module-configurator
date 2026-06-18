@@ -1,0 +1,20 @@
+.coverageSlider {
+  display: grid;
+  gap: 12px;
+}
+
+.rangeInput {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.rangeInput.error {
+  accent-color: var(--danger);
+}
+
+.bounds {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

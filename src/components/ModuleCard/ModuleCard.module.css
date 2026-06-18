@@ -1,0 +1,191 @@
+.moduleCard {
+  display: grid;
+  gap: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.riskRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.badge {
+  align-self: flex-start;
+  background: var(--accent-surface);
+  color: var(--accent);
+  font-size: 0.75rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.label {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+
+.button {
+  width: 100%;
+  border: none;
+  color: var(--button-text);
+  background: var(--button-bg);
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+  background: var(--button-hover);
+}
+
+.buttonActive {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.12);
+}
+
+.buttonSuccess {
+  background: var(--success);
+  color: var(--button-text);
+}
+
+.warning {
+  padding: 16px;
+  background: var(--warning-surface);
+  border: 1px solid var(--warning-border);
+  border-radius: 18px;
+  color: var(--warning-text);
+  display: grid;
+  gap: 12px;
+}
+
+.warningButtons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.warning button {
+  border: none;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 700;
+}
+
+.primaryAction {
+  background: var(--button-bg);
+  color: var(--button-text);
+}
+
+.secondaryAction {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.errorMessage {
+  color: var(--danger);
+  font-size: 0.95rem;
+}
+
+.confirmBox {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.confirmActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.confirmButton,
+.cancelButton {
+  border: none;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 700;
+}
+
+.confirmButton {
+  background: var(--button-bg);
+  color: var(--button-text);
+}
+
+.cancelButton {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.tooltipWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tooltipIcon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.tooltipText {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+}
+
+.tooltipIcon:hover .tooltipText,
+.tooltipIcon:focus-visible .tooltipText {
+  opacity: 1;
+}
